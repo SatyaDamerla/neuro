@@ -1,0 +1,440 @@
+[
+ {
+  "id": "01-home",
+  "screen": "Home: search bar with camera and mic, 4 categories, Nearo Standby",
+  "actions": [
+   {
+    "label": "Snap a photo of what you need",
+    "box_pts": [
+     230,
+     200,
+     274,
+     244
+    ],
+    "goes_to": "02-camera"
+   },
+   {
+    "label": "Search for “tap”",
+    "box_pts": [
+     40,
+     200,
+     226,
+     244
+    ],
+    "goes_to": "05-item-options"
+   },
+   {
+    "label": "Ask shops",
+    "box_pts": [
+     324,
+     200,
+     366,
+     244
+    ],
+    "goes_to": "05-item-options"
+   },
+   {
+    "label": "Hardware",
+    "box_pts": [
+     30,
+     260,
+     92,
+     340
+    ],
+    "goes_to": "04-category-hardware"
+   },
+   {
+    "label": "Book Nearo Standby",
+    "box_pts": [
+     286,
+     376,
+     358,
+     418
+    ],
+    "goes_to": "13-standby-packs"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "02-camera",
+  "screen": "Camera viewfinder pointed at an old tap",
+  "actions": [
+   {
+    "label": "Close camera",
+    "box_pts": [
+     14,
+     50,
+     62,
+     98
+    ],
+    "goes_to": "01-home"
+   },
+   {
+    "label": "Take photo",
+    "box_pts": [
+     158,
+     700,
+     232,
+     776
+    ],
+    "goes_to": "03-what-is-it"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "03-what-is-it",
+  "screen": "Photo taken. Pick a category; Hardware is suggested",
+  "actions": [
+   {
+    "label": "Close camera",
+    "box_pts": [
+     14,
+     50,
+     62,
+     98
+    ],
+    "goes_to": "01-home"
+   },
+   {
+    "label": "Hardware (Looks like it)",
+    "box_pts": [
+     20,
+     640,
+     102,
+     752
+    ],
+    "goes_to": "04-category-hardware"
+   },
+   {
+    "label": "Retake",
+    "box_pts": [
+     20,
+     762,
+     372,
+     812
+    ],
+    "goes_to": "02-camera"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "04-category-hardware",
+  "screen": "Hardware types: taps, pipes, tools",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "01-home"
+   },
+   {
+    "label": "Taps & fittings",
+    "box_pts": [
+     20,
+     110,
+     190,
+     318
+    ],
+    "goes_to": "05-item-options"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "05-item-options",
+  "screen": "Choose type, finish, brand, quantity. Your photo is attached",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "04-category-hardware"
+   },
+   {
+    "label": "Ask 4 shops · from ₹419",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "06-asking-shops"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "06-asking-shops",
+  "screen": "Asking 4 shops near you, 90-second countdown",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "05-item-options"
+   }
+  ],
+  "auto_next": [
+   "07-all-replies-in",
+   2500
+  ]
+ },
+ {
+  "id": "07-all-replies-in",
+  "screen": "3 shops replied with prices",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "05-item-options"
+   },
+   {
+    "label": "See 3 offers",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "08-offers"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "08-offers",
+  "screen": "3 offers, each with the shop's own photo",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "07-all-replies-in"
+   },
+   {
+    "label": "Continue · ₹449",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "09-checkout"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "09-checkout",
+  "screen": "Checkout: delivery or pickup, add-ons, payment method",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "08-offers"
+   },
+   {
+    "label": "Pay ₹488",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "10-tracking"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "10-tracking",
+  "screen": "Live tracking, arriving in 8 min, doorstep code 4729",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "01-home"
+   }
+  ],
+  "auto_next": [
+   "11-rider-at-door",
+   3000
+  ]
+ },
+ {
+  "id": "11-rider-at-door",
+  "screen": "Rider is at your door",
+  "actions": [
+   {
+    "label": "Ravi is at your door",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "12-delivered"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "12-delivered",
+  "screen": "Delivered. All good or return it, rate the shop",
+  "actions": [
+   {
+    "label": "Done",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "01-home"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "13-standby-packs",
+  "screen": "Nearo Standby: pick a pack and hours",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "01-home"
+   },
+   {
+    "label": "Hold ₹2,000 and start standby",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "14-standby-live"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "14-standby-live",
+  "screen": "Standby live: tap an item the worker needs",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "13-standby-packs"
+   },
+   {
+    "label": "+ Tap",
+    "box_pts": [
+     22,
+     232,
+     92,
+     266
+    ],
+    "goes_to": "15-standby-item-added"
+   },
+   {
+    "label": "End standby and see bill",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "16-standby-bill"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "15-standby-item-added",
+  "screen": "Tap added, waiting for your approval",
+  "actions": [
+   {
+    "label": "Back",
+    "box_pts": [
+     16,
+     46,
+     68,
+     98
+    ],
+    "goes_to": "13-standby-packs"
+   },
+   {
+    "label": "End standby and see bill",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "16-standby-bill"
+   }
+  ],
+  "auto_next": null
+ },
+ {
+  "id": "16-standby-bill",
+  "screen": "Standby bill, unused hold released",
+  "actions": [
+   {
+    "label": "Done",
+    "box_pts": [
+     20,
+     750,
+     370,
+     806
+    ],
+    "goes_to": "01-home"
+   }
+  ],
+  "auto_next": null
+ }
+]

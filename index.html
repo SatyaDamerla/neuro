@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearo Cart · Clickable prototype</title>
+<meta name="description" content="Clickable prototype of Nearo Cart: nearby shops in Serilingampally quote with a photo, a rider delivers in about 10 minutes.">
+<style>
+  :root { --ink: #1D1D1F; --muted: #6E6E73; --blue: #0071E3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E8E8ED; color: var(--ink); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+  .phone { position: relative; width: min(390px, 100%); aspect-ratio: 390 / 844; border-radius: 44px; overflow: hidden; background: #F5F5F7; box-shadow: 0 24px 60px rgba(0,0,0,.18), 0 0 0 10px #1D1D1F; }
+  .screen { position: absolute; inset: 0; display: none; }
+  .screen.on { display: block; animation: in .28s ease both; }
+  .screen img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 12px; padding: 0; }
+  .hs:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  body.hints .hs { background: rgba(0,113,227,.18); box-shadow: inset 0 0 0 2px rgba(0,113,227,.7); }
+  .bar { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; flex-wrap: wrap; justify-content: center; }
+  .bar button { font: inherit; border: 0; border-radius: 999px; padding: 7px 12px; background: #fff; color: var(--ink); cursor: pointer; }
+  @keyframes in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .screen.on { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="phone" id="phone">
+<section class="screen" id="01-home" aria-label="Home: search bar with camera and mic, 4 categories, Nearo Standby"><img src="screens/01-home.png" alt="Home: search bar with camera and mic, 4 categories, Nearo Standby" width="390" height="844"><button class="hs" aria-label="Snap a photo of what you need" title="Snap a photo of what you need" data-go="02-camera" style="left:58.97%;top:23.70%;width:11.28%;height:5.21%"></button><button class="hs" aria-label="Search for “tap”" title="Search for “tap”" data-go="05-item-options" style="left:10.26%;top:23.70%;width:47.69%;height:5.21%"></button><button class="hs" aria-label="Ask shops" title="Ask shops" data-go="05-item-options" style="left:83.08%;top:23.70%;width:10.77%;height:5.21%"></button><button class="hs" aria-label="Hardware" title="Hardware" data-go="04-category-hardware" style="left:7.69%;top:30.81%;width:15.90%;height:9.48%"></button><button class="hs" aria-label="Book Nearo Standby" title="Book Nearo Standby" data-go="13-standby-packs" style="left:73.33%;top:44.55%;width:18.46%;height:4.98%"></button></section>
+<section class="screen" id="02-camera" aria-label="Camera viewfinder pointed at an old tap"><img src="screens/02-camera.png" alt="Camera viewfinder pointed at an old tap" width="390" height="844"><button class="hs" aria-label="Close camera" title="Close camera" data-go="01-home" style="left:3.59%;top:5.92%;width:12.31%;height:5.69%"></button><button class="hs" aria-label="Take photo" title="Take photo" data-go="03-what-is-it" style="left:40.51%;top:82.94%;width:18.97%;height:9.00%"></button></section>
+<section class="screen" id="03-what-is-it" aria-label="Photo taken. Pick a category; Hardware is suggested"><img src="screens/03-what-is-it.png" alt="Photo taken. Pick a category; Hardware is suggested" width="390" height="844"><button class="hs" aria-label="Close camera" title="Close camera" data-go="01-home" style="left:3.59%;top:5.92%;width:12.31%;height:5.69%"></button><button class="hs" aria-label="Hardware (Looks like it)" title="Hardware (Looks like it)" data-go="04-category-hardware" style="left:5.13%;top:75.83%;width:21.03%;height:13.27%"></button><button class="hs" aria-label="Retake" title="Retake" data-go="02-camera" style="left:5.13%;top:90.28%;width:90.26%;height:5.92%"></button></section>
+<section class="screen" id="04-category-hardware" aria-label="Hardware types: taps, pipes, tools"><img src="screens/04-category-hardware.png" alt="Hardware types: taps, pipes, tools" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="01-home" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="Taps & fittings" title="Taps & fittings" data-go="05-item-options" style="left:5.13%;top:13.03%;width:43.59%;height:24.64%"></button></section>
+<section class="screen" id="05-item-options" aria-label="Choose type, finish, brand, quantity. Your photo is attached"><img src="screens/05-item-options.png" alt="Choose type, finish, brand, quantity. Your photo is attached" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="04-category-hardware" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="Ask 4 shops · from ₹419" title="Ask 4 shops · from ₹419" data-go="06-asking-shops" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="06-asking-shops" aria-label="Asking 4 shops near you, 90-second countdown" data-auto="07-all-replies-in" data-ms="2500"><img src="screens/06-asking-shops.png" alt="Asking 4 shops near you, 90-second countdown" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="05-item-options" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button></section>
+<section class="screen" id="07-all-replies-in" aria-label="3 shops replied with prices"><img src="screens/07-all-replies-in.png" alt="3 shops replied with prices" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="05-item-options" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="See 3 offers" title="See 3 offers" data-go="08-offers" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="08-offers" aria-label="3 offers, each with the shop's own photo"><img src="screens/08-offers.png" alt="3 offers, each with the shop's own photo" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="07-all-replies-in" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="Continue · ₹449" title="Continue · ₹449" data-go="09-checkout" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="09-checkout" aria-label="Checkout: delivery or pickup, add-ons, payment method"><img src="screens/09-checkout.png" alt="Checkout: delivery or pickup, add-ons, payment method" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="08-offers" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="Pay ₹488" title="Pay ₹488" data-go="10-tracking" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="10-tracking" aria-label="Live tracking, arriving in 8 min, doorstep code 4729" data-auto="11-rider-at-door" data-ms="3000"><img src="screens/10-tracking.png" alt="Live tracking, arriving in 8 min, doorstep code 4729" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="01-home" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button></section>
+<section class="screen" id="11-rider-at-door" aria-label="Rider is at your door"><img src="screens/11-rider-at-door.png" alt="Rider is at your door" width="390" height="844"><button class="hs" aria-label="Ravi is at your door" title="Ravi is at your door" data-go="12-delivered" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="12-delivered" aria-label="Delivered. All good or return it, rate the shop"><img src="screens/12-delivered.png" alt="Delivered. All good or return it, rate the shop" width="390" height="844"><button class="hs" aria-label="Done" title="Done" data-go="01-home" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="13-standby-packs" aria-label="Nearo Standby: pick a pack and hours"><img src="screens/13-standby-packs.png" alt="Nearo Standby: pick a pack and hours" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="01-home" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="Hold ₹2,000 and start standby" title="Hold ₹2,000 and start standby" data-go="14-standby-live" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="14-standby-live" aria-label="Standby live: tap an item the worker needs"><img src="screens/14-standby-live.png" alt="Standby live: tap an item the worker needs" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="13-standby-packs" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="+ Tap" title="+ Tap" data-go="15-standby-item-added" style="left:5.64%;top:27.49%;width:17.95%;height:4.03%"></button><button class="hs" aria-label="End standby and see bill" title="End standby and see bill" data-go="16-standby-bill" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="15-standby-item-added" aria-label="Tap added, waiting for your approval"><img src="screens/15-standby-item-added.png" alt="Tap added, waiting for your approval" width="390" height="844"><button class="hs" aria-label="Back" title="Back" data-go="13-standby-packs" style="left:4.10%;top:5.45%;width:13.33%;height:6.16%"></button><button class="hs" aria-label="End standby and see bill" title="End standby and see bill" data-go="16-standby-bill" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+<section class="screen" id="16-standby-bill" aria-label="Standby bill, unused hold released"><img src="screens/16-standby-bill.png" alt="Standby bill, unused hold released" width="390" height="844"><button class="hs" aria-label="Done" title="Done" data-go="01-home" style="left:5.13%;top:88.86%;width:89.74%;height:6.64%"></button></section>
+  </div>
+  <div class="bar">
+    <span id="where"></span>
+    <button type="button" id="restart">Restart</button>
+    <button type="button" id="hints" aria-pressed="false">Show tappable areas</button>
+  </div>
+</main>
+<script>
+(function () {
+  var screens = document.querySelectorAll('.screen');
+  var timer = null;
+  function show(id, push) {
+    var el = document.getElementById(id) || screens[0];
+    screens.forEach(function (s) { s.classList.toggle('on', s === el); });
+    document.getElementById('where').textContent = el.getAttribute('aria-label');
+    if (push !== false && location.hash.slice(1) !== el.id) history.pushState(null, '', '#' + el.id);
+    clearTimeout(timer);
+    if (el.dataset.auto) timer = setTimeout(function () { show(el.dataset.auto); }, Number(el.dataset.ms));
+  }
+  document.querySelectorAll('.hs').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
+  document.getElementById('restart').addEventListener('click', function () { show('01-home'); });
+  document.getElementById('hints').addEventListener('click', function () {
+    var on = document.body.classList.toggle('hints');
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide tappable areas' : 'Show tappable areas';
+  });
+  window.addEventListener('popstate', function () { show(location.hash.slice(1), false); });
+  show(location.hash.slice(1) || '01-home', false);
+})();
+</script>
+</body>
+</html>
